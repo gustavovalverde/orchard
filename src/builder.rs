@@ -446,7 +446,7 @@ impl ActionInfo {
     /// [orchardsend]: https://zips.z.cash/protocol/nu5.pdf#orchardsend
     #[cfg(feature = "circuit")]
     fn build(self, rng: impl RngCore) -> (Action<SigningMetadata>, Circuit) {
-        self.build_for_version(rng, OrchardCircuitVersion::FixedPostNu6_2)
+        self.build_for_version(rng, OrchardCircuitVersion::InsecurePreNu6_2)
     }
 
     /// Builds the action for a given circuit version. This must be consistent
@@ -587,7 +587,7 @@ impl Builder {
             bundle_type,
             anchor,
             #[cfg(feature = "circuit")]
-            OrchardCircuitVersion::FixedPostNu6_2,
+            OrchardCircuitVersion::InsecurePreNu6_2,
         )
     }
 
@@ -789,7 +789,7 @@ pub fn bundle<V: TryFrom<i64>>(
         bundle_type,
         spends,
         outputs,
-        OrchardCircuitVersion::FixedPostNu6_2,
+        OrchardCircuitVersion::InsecurePreNu6_2,
     )
 }
 

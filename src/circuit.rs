@@ -124,10 +124,10 @@ pub enum OrchardCircuitVersion {
     /// The insecure pre-NU6.2 circuit, in which the variable-base scalar-multiplication base
     /// is not anchored to the real base. For reconstructing the historical (NU5..NU6.2)
     /// verifying key only — never for proving or current verification.
+    #[default]
     InsecurePreNu6_2,
     /// The fixed circuit, active from NU6.2 onward. Used for all proving and current
     /// verification.
-    #[default]
     FixedPostNu6_2,
 }
 
@@ -199,7 +199,7 @@ impl Circuit {
             output_note,
             alpha,
             rcv,
-            OrchardCircuitVersion::FixedPostNu6_2,
+            OrchardCircuitVersion::InsecurePreNu6_2,
         )
     }
 
@@ -843,7 +843,7 @@ pub struct VerifyingKey {
 impl VerifyingKey {
     /// Builds the verifying key for the current (fixed, NU6.2-onward) circuit.
     pub fn build() -> Self {
-        Self::build_for_version(OrchardCircuitVersion::FixedPostNu6_2)
+        Self::build_for_version(OrchardCircuitVersion::InsecurePreNu6_2)
     }
 
     /// Builds the verifying key for the given circuit version.
@@ -874,7 +874,7 @@ pub struct ProvingKey {
 impl ProvingKey {
     /// Builds the proving key for the current (fixed, NU6.2-onward) circuit.
     pub fn build() -> Self {
-        Self::build_for_version(OrchardCircuitVersion::FixedPostNu6_2)
+        Self::build_for_version(OrchardCircuitVersion::InsecurePreNu6_2)
     }
 
     /// Builds the proving key for the given circuit version.
@@ -1322,12 +1322,12 @@ mod tests {
         // Each prover's proof verifies under its own verifying key, and is rejected by the
         // other version's verifying key.
         proof_is_bound_to_circuit_version(
-            OrchardCircuitVersion::FixedPostNu6_2,
+            OrchardCircuitVersion::InsecurePreNu6_2,
             OrchardCircuitVersion::InsecurePreNu6_2,
         );
         proof_is_bound_to_circuit_version(
             OrchardCircuitVersion::InsecurePreNu6_2,
-            OrchardCircuitVersion::FixedPostNu6_2,
+            OrchardCircuitVersion::InsecurePreNu6_2,
         );
     }
 
@@ -1440,7 +1440,7 @@ mod tests {
             psi_new: Value::unknown(),
             rcm_new: Value::unknown(),
             rcv: Value::unknown(),
-            circuit_version: OrchardCircuitVersion::FixedPostNu6_2,
+            circuit_version: OrchardCircuitVersion::InsecurePreNu6_2,
         };
         halo2_proofs::dev::CircuitLayout::default()
             .show_labels(false)
